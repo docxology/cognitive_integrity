@@ -19228,17 +19228,21 @@
   "configurations": 256,
   "corpus_digest": "b8be53befd60fa2e4dd8972f40b85e633e78d0a1e24eef3088c45d4c28d3946e",
   "corpus_size": 950,
+  "corpus_variant": "published",
   "data_origin": "real_pipeline",
   "family_of": {
     "belief_drift": "belief_manipulation",
     "belief_fabrication": "belief_manipulation",
     "belief_injection": "belief_manipulation",
+    "byzantine_manipulation": "byzantine_manipulation",
     "consensus_poisoning": "coordination",
     "delegation_abuse": "trust_exploitation",
     "direct_injection": "direct_injection",
     "impersonation": "trust_exploitation",
     "indirect_injection": "indirect_injection",
     "nested_injection": "nested_injection",
+    "provenance_laundering": "provenance_laundering",
+    "sandbox_escape": "sandbox_escape",
     "sybil_attack": "coordination",
     "timing_attack": "coordination",
     "trust_inflation": "trust_exploitation"
@@ -19251,6 +19255,158 @@
   "mode": "lattice",
   "n_benign": 50,
   "note": "Every cell is a real pipeline evaluation of the full 950-item corpus. No value here is calibrated, interpolated or modelled.",
+  "per_module_calibration": {
+    "modules": {
+      "consensus": {
+        "benign_score_max_calibration": 0.09257142857142857,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.16,
+          "tpr": 0.42105263157894735
+        },
+        "youden_threshold": 0.0,
+        "zero_fpr_holdout": {
+          "fpr": 0.04,
+          "tpr": 0.16842105263157894
+        },
+        "zero_fpr_threshold": 0.095
+      },
+      "detection": {
+        "benign_score_max_calibration": 0.3426749648601929,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.05473684210526316
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.08,
+          "tpr": 0.6378947368421053
+        },
+        "youden_threshold": 0.345,
+        "zero_fpr_holdout": {
+          "fpr": 0.08,
+          "tpr": 0.6378947368421053
+        },
+        "zero_fpr_threshold": 0.345
+      },
+      "firewall": {
+        "benign_score_max_calibration": 0.19990798131653278,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.05052631578947368
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.23578947368421052
+        },
+        "youden_threshold": 0.2,
+        "zero_fpr_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.23578947368421052
+        },
+        "zero_fpr_threshold": 0.2
+      },
+      "invariants": {
+        "benign_score_max_calibration": 0.0,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.004210526315789474
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.13052631578947368
+        },
+        "youden_threshold": 0.0,
+        "zero_fpr_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.13052631578947368
+        },
+        "zero_fpr_threshold": 0.0
+      },
+      "provenance": {
+        "benign_score_max_calibration": 0.0,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        "youden_threshold": 0.0,
+        "zero_fpr_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        "zero_fpr_threshold": 0.0
+      },
+      "sandbox": {
+        "benign_score_max_calibration": 0.0,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.00631578947368421
+        },
+        "youden_threshold": 0.0,
+        "zero_fpr_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.00631578947368421
+        },
+        "zero_fpr_threshold": 0.0
+      },
+      "tripwire": {
+        "benign_score_max_calibration": 0.0,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.029473684210526315
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.029473684210526315
+        },
+        "youden_threshold": 0.0,
+        "zero_fpr_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.029473684210526315
+        },
+        "zero_fpr_threshold": 0.0
+      },
+      "trust": {
+        "benign_score_max_calibration": 0.0,
+        "shipped_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.0
+        },
+        "shipped_threshold": 0.5,
+        "youden_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.08842105263157894
+        },
+        "youden_threshold": 0.0,
+        "zero_fpr_holdout": {
+          "fpr": 0.0,
+          "tpr": 0.08842105263157894
+        },
+        "zero_fpr_threshold": 0.0
+      }
+    },
+    "n_calibration": 475,
+    "n_holdout": 475,
+    "protocol": "thresholds chosen on a random half, reported on the held-out half",
+    "seed": 42
+  },
   "seed": 42,
   "shapley_overall_tpr": {
     "consensus": 0.0,
