@@ -6,7 +6,8 @@ Agent-facing notes for this documentation tree.
 
 - `README.md` — human entry point; indexes this program docs/ and each part's own `docs/` folder.
 - `verification/` contains the local trust fixture and its reproduction guide.
-- `manuscript/` contains the finite trust assurance note and the publication inventory.
+- `manuscript/` contains the finite trust assurance note and its [render guide](manuscript/README.md).
+- [`MANUSCRIPT_STATUS.md`](MANUSCRIPT_STATUS.md) records the three paper source locations and identifies their published PDFs.
 
 ## Repository structure
 
