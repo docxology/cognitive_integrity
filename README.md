@@ -1,5 +1,7 @@
 # Cognitive Security for Multiagent Operators
 
+**Publication:** Cognitive Security for Multiagent Operators — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.22134544](https://doi.org/10.5281/zenodo.22134544) · [Cite this work](CITATION.cff)
+
 A three-part manuscript series establishing the theoretical foundations, computational validation, and unified practical/applications guidance for cognitive security in multiagent AI systems. Parts 3 and 4 were merged into a single comprehensive paper.
 
 ![Cognitive Integrity Framework architecture: architectural, runtime, agent cognitive state and coordination layers](cogsec_multiagent_1_theory/output/figures/cif_architecture.png)
