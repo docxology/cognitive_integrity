@@ -12,11 +12,11 @@ across the program and each part's `docs/` folder.
 ## Publications
 
 - [Paper series and version DOIs](../README.md#paper-series)
-- [Publication inventory and archived PDF checksums](MANUSCRIPT_STATUS.md)
+- [Publication inventory and archived PDF checksums](manuscript/MANUSCRIPT_STATUS.md)
 
-Each part keeps its authored sections in `docs/manuscript/` and its generated
-artifacts in `output/`. Part 2's `src/manuscript/` contains Python modules and
-package guides.
+Each part keeps its authored sections in that part's `docs/manuscript/` and its
+generated artifacts in that part's `output/`. Part 2's `src/manuscript/`
+contains Python modules and package guides, not authored manuscript source.
 
 ## Program overview
 
@@ -30,6 +30,8 @@ series map, reading order, and build commands, and
 | Location | Contents |
 | -------- | -------- |
 | **`README.md` (this file)** | Program-wide documentation index |
+| [Program `AGENTS.md`](AGENTS.md) | Documentation-tree layout and editing rules |
+| [Program manuscript status](manuscript/MANUSCRIPT_STATUS.md) | Canonical status path, repo type, revision, scope, evidence, and configured publication decision |
 | [Part 2 `docs/RED_TEAM_ASSESSMENT.md`](../cogsec_multiagent_2_computational/docs/RED_TEAM_ASSESSMENT.md) | Authoritative deep red-team (adversarial) assessment — theory soundness, empirical/model validity, code/security/reproducibility, and their resolutions |
 | [Part 1 `docs/`](../cogsec_multiagent_1_theory/docs/) | [Part 1 index](../cogsec_multiagent_1_theory/docs/README.md) — formal-foundations documentation (manuscript map, figures, tests) |
 | [Part 2 `docs/`](../cogsec_multiagent_2_computational/docs/) | [Part 2 index](../cogsec_multiagent_2_computational/docs/README.md) — claims traceability, framework validation, per-module usage guides, audit reports |

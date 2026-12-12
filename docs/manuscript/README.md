@@ -1,11 +1,41 @@
 # Local trust-calculus assurance note
 
-The numbered files here describe a bounded, reproducible check of the existing
-theory trust module. The [publication inventory](../MANUSCRIPT_STATUS.md) records
-the separate source trees for the three-part Cognitive Integrity Program.
+This directory is the program-level manuscript source for a bounded,
+reproducible check of the existing theory trust module. It is a separate
+assurance note, not a merged edition of the three-part series.
+
+## Sections
+
+| File | Role |
+| --- | --- |
+| [`00_abstract.md`](00_abstract.md) | Abstract |
+| [`01_method.md`](01_method.md) | Trust-arithmetic fixture and method |
+| [`02_results.md`](02_results.md) | Local numerical results |
+| [`03_scope.md`](03_scope.md) | Scope, provenance, and limits |
+| [`99_references.md`](99_references.md) | Generated reference list from `references.bib` |
 
 Run [the local trust fixture](../verification/README.md) first. Its JSON and
-figure are generated inputs for this paper.
+figure are generated inputs for this paper. The
+[publication inventory](MANUSCRIPT_STATUS.md) records the separate source trees
+for the three-part Cognitive Integrity Program.
+
+## Sub-editions
+
+The three paper trees stay distinct; do not merge them into this wrapper.
+
+| Part | Sub-edition tree | Status | Version DOI (from its `config.yaml`) |
+| --- | --- | --- | --- |
+| 1 — Formal Foundations | [`cogsec_multiagent_1_theory/docs/manuscript/`](../../cogsec_multiagent_1_theory/docs/manuscript/) | [`MANUSCRIPT_STATUS.md`](../../cogsec_multiagent_1_theory/docs/manuscript/MANUSCRIPT_STATUS.md) | `10.5281/zenodo.22134544` |
+| 2 — Computational Validation | [`cogsec_multiagent_2_computational/docs/manuscript/`](../../cogsec_multiagent_2_computational/docs/manuscript/) | [`MANUSCRIPT_STATUS.md`](../../cogsec_multiagent_2_computational/docs/manuscript/MANUSCRIPT_STATUS.md) | `10.5281/zenodo.22134546` |
+| 3+4 — Practical Guide + Applications | [`cogsec_multiagent_3_practical/docs/manuscript/`](../../cogsec_multiagent_3_practical/docs/manuscript/) | [`MANUSCRIPT_STATUS.md`](../../cogsec_multiagent_3_practical/docs/manuscript/MANUSCRIPT_STATUS.md) | `10.5281/zenodo.22134548` |
+
+Each sub-edition carries its own numbered sections, `config.yaml`,
+`preamble.md`, bibliography, and generated artifacts under that part's
+`output/`. `cogsec_multiagent_2_computational/src/manuscript/` is Python
+manuscript tooling, not authored source.
+
+`docs/manuscript/` itself declares no DOI or venue in `config.yaml`; it is the
+program-level local assurance note.
 
 ## Render the note
 
