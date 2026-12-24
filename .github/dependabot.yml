@@ -9,3 +9,30 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: "/cogsec_multiagent_1_theory"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      uv-1-theory:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: "/cogsec_multiagent_2_computational"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      uv-2-computational:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: "/cogsec_multiagent_3_practical"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      uv-3-practical:
+        patterns: ["*"]

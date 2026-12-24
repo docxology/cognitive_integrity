@@ -22,6 +22,9 @@ on:
 env:
   # Headless plotting: several src/visualization modules import matplotlib at
   # module scope, so any import of the package needs a non-interactive backend.
+  # Dependency installs use `--locked`: the committed `uv.lock` is authoritative,
+  # and a lockfile that disagrees with `pyproject.toml` fails the job instead of
+  # being silently re-resolved on the runner.
   MPLBACKEND: Agg
   # Pinned so lint results do not drift with whatever ruff a runner happens to
   # have.  Parts 1 and 3 declare no ruff dependency at all, so a bare
@@ -62,7 +65,7 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --all-extras --python ${{ matrix.python-version }}
+        run: uv sync --locked --all-extras --python ${{ matrix.python-version }}
 
       - name: Lint (ruff check, pinned)
         run: uv run --with "ruff==${RUFF_VERSION}" ruff check .
@@ -152,7 +155,7 @@ jobs:
         run: uv python install "${PRIMARY_PYTHON}"
 
       - name: Install dependencies
-        run: uv sync --all-extras --python "${PRIMARY_PYTHON}"
+        run: uv sync --locked --all-extras --python "${PRIMARY_PYTHON}"
 
       - name: Export the tracked tree and import every module in it
         run: |
@@ -243,7 +246,7 @@ jobs:
         run: uv python install "${PRIMARY_PYTHON}"
 
       - name: Install dependencies
-        run: uv sync --all-extras --python "${PRIMARY_PYTHON}"
+        run: uv sync --locked --all-extras --python "${PRIMARY_PYTHON}"
 
       - name: Verify manuscript
         run: uv run python scripts/verify_manuscript.py --root docs/manuscript
@@ -269,7 +272,7 @@ jobs:
         run: uv python install "${PRIMARY_PYTHON}"
 
       - name: Install dependencies
-        run: uv sync --all-extras --python "${PRIMARY_PYTHON}"
+        run: uv sync --locked --all-extras --python "${PRIMARY_PYTHON}"
 
       - name: Real-pipeline evidence present (not synthetic placeholders)
         run: make check-real-data

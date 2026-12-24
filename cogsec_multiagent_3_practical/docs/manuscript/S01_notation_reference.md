@@ -61,7 +61,7 @@ When we say n ≥ 3f + 1:
 
 ## Full Notation Reference
 
-For complete formal definitions of all CIF notation, see Part 1 supplementary **S03** (`cogsec_multiagent_1_theory/manuscript/S03_notation.md` in this repository’s cognitive_integrity program tree).
+For complete formal definitions of all CIF notation, see Part 1 supplementary **S03** (`cogsec_multiagent_1_theory/docs/manuscript/S03_notation.md` in this repository’s cognitive_integrity program tree).
 
 The Part 1 specification uses on the order of 100 symbols covering:
 

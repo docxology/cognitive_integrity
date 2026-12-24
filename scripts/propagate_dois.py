@@ -2,7 +2,7 @@
 """Carry a newly reserved DOI from the config into every place that prints it.
 
 The release tooling reserves a DOI and writes it to ``publication.doi`` in the
-part's ``manuscript/config.yaml``. The cover page reads a different key,
+part's ``docs/manuscript/config.yaml``. The cover page reads a different key,
 ``paper.doi``, and the abstracts, cross-part signposts, READMEs and BibTeX
 entries hold the identifier as literal text -- 165 occurrences across the three
 papers. Nothing carried the reserved value from the first key to the rest, so a
@@ -57,11 +57,15 @@ def _tracked_text_files() -> list[Path]:
     ]
 
 
+def _config_path(part: str) -> Path:
+    return REPO / part / "docs" / "manuscript" / "config.yaml"
+
+
 def pending_rewrites() -> dict[str, tuple[str, str]]:
     """Per part, the ``(old, new)`` DOI pair still to be carried across."""
     pending: dict[str, tuple[str, str]] = {}
     for part in PARTS:
-        config = REPO / part / "manuscript" / "config.yaml"
+        config = _config_path(part)
         text = config.read_text(encoding="utf-8")
         publication = _PUBLICATION_DOI.search(text)
         paper = _PAPER_DOI.search(text)
