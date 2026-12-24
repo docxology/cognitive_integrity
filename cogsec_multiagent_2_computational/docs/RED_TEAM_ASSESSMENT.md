@@ -131,4 +131,4 @@ wording without rewriting the original findings:
 ## Verification of this pass
 - Part 2: full suite `3334 passed, 5 skipped`; focused stat/redteam/eval/claim-registry `530 passed`; `verify_claims.py` → 163 claims, 0 MISMATCH, 0 NOT_FOUND, 4 UNBACKED; ruff clean.
 - Part 1 / Part 3: suites + `verify_manuscript.py` green.
-- See [audits/README.md](audits/README.md) for historical point-in-time snapshots.
+- Historical point-in-time snapshots are not kept in the tree; consult the repository's git history for earlier passes.

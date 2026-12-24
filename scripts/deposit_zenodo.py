@@ -39,7 +39,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -102,10 +101,14 @@ def _call(method: str, url: str, token: str, payload: dict | None = None,
         raise SystemExit(f"{method} {url} failed: HTTP {exc.code}\n{detail}") from exc
 
 
+def _config_path(part: str) -> Path:
+    return REPO / part / "docs" / "manuscript" / "config.yaml"
+
+
 def _config(part: str) -> dict:
     import yaml
 
-    return yaml.safe_load((REPO / part / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    return yaml.safe_load(_config_path(part).read_text(encoding="utf-8"))
 
 
 def _metadata(part: str, others: dict[str, str]) -> dict:
@@ -154,7 +157,7 @@ def _write_doi(part: str, doi: str, execute: bool) -> None:
     """Set both publication.doi and paper.doi, which are different keys."""
     import re
 
-    path = REPO / part / "manuscript" / "config.yaml"
+    path = _config_path(part)
     text = path.read_text(encoding="utf-8")
     updated = re.sub(
         r"^(publication:\n(?:[ \t]+.*\n|\n)*?[ \t]+doi:\s*)['\"]?10\.\d{4,9}/\S+?['\"]?$",
