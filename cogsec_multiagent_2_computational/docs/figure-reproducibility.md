@@ -38,3 +38,9 @@ paths and hashes, figure names and renderer versions; it does not update the
 reviewed snapshot. Changing that snapshot requires review of the inputs,
 generator, candidate images and historical artifact identities. Existing
 publication PDFs and scientific measurements are preserved by this correction.
+
+A dependency bump that changes `pyproject.toml` or `uv.lock` must include a
+reviewed snapshot refresh in the same change: re-render to a temporary directory,
+confirm every candidate PNG still matches its historical artifact, and update the
+two input digests. `tests/test_visualization_figures.py` fails closed until that
+refresh lands.

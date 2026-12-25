@@ -35,8 +35,9 @@ where a major version marks a change to a published number.
   visibly distinguish illustrative/model panels from measured inputs.
 - Reconciled solo-firewall capability, score-sweep versus deployed-verdict
   operating points, and the Detection module's Sybil exception against retained
-  artifacts. The fresh inventory records 5,279 collected tests across the series,
-  including 3,667 in Part 2; collection totals are not pass counts.
+  artifacts. The fresh inventory records 5,292 collected tests across the series,
+  including 3,667 in Part 2 and 137 program-level tests; collection totals are
+  not pass counts.
 - Independently requalified the two changed render-input fingerprints after a
   native fresh render reproduced all 26 historical PNG/PDF files byte-for-byte.
   Historical scientific inputs, artifact identities, renderer history and strict

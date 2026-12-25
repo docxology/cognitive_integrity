@@ -315,7 +315,7 @@ jobs:
       - name: Install all frozen part environments for fresh collection
         run: |
           for part in cogsec_multiagent_1_theory cogsec_multiagent_2_computational cogsec_multiagent_3_practical; do
-            uv sync --project "$part" --frozen --all-extras --python "${PRIMARY_PYTHON}"
+            uv sync --project "$part" --locked --all-extras --python "${PRIMARY_PYTHON}"
           done
 
       - name: Cross-paper integrity (gating)

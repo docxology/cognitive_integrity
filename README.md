@@ -141,9 +141,9 @@ Part 2's tests import `scipy` (declared in that part's `pyproject.toml`). If col
 **In a standalone checkout**, build each paper from its own directory. The root `scripts/` contains series-level checks and uses the environment documented below.
 
 ```bash
-(cd cogsec_multiagent_1_theory && uv sync --frozen && uv run --frozen pytest tests/ -q && uv run --frozen ruff check .)
-(cd cogsec_multiagent_2_computational && uv sync --frozen && uv run --frozen pytest tests/ -q && uv run --frozen ruff check . && make all)  # tracked data + figures + tables + verify
-(cd cogsec_multiagent_3_practical && uv sync --frozen && uv run --frozen pytest tests/ -q && uv run --frozen ruff check .)
+(cd cogsec_multiagent_1_theory && uv sync --locked && uv run --frozen pytest tests/ -q && uv run --frozen ruff check .)
+(cd cogsec_multiagent_2_computational && uv sync --locked && uv run --frozen pytest tests/ -q && uv run --frozen ruff check . && make all)  # tracked data + figures + tables + verify
+(cd cogsec_multiagent_3_practical && uv sync --locked && uv run --frozen pytest tests/ -q && uv run --frozen ruff check .)
 ```
 
 Manuscript integrity checks (Parts 1 and 3) and figure regeneration are documented in each part's own `README.md` § Usage and `scripts/README.md`.
