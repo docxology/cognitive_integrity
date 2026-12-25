@@ -95,7 +95,7 @@ model weights nor environment-local acquisition receipts belong in source contro
 With the optional dependency closure already cached and the model provisioned:
 
 ```bash
-uv sync --frozen --extra semantic --offline
+uv sync --locked --extra semantic --offline
 COGSEC_EMBEDDING_MODEL_DIR="$PWD/.venv/offline-models/all-MiniLM-L6-v2-1110a243" \
   HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
   .venv/bin/python -m pytest tests/test_firewall.py -q

@@ -8,7 +8,7 @@ triggers:
     action: "direct to this project"
 version: 1.0.0
 author: Daniel Ari Friedman
-license: MIT
+license: CC-BY-4.0
 ---
 
 # Cognitive Integrity Framework — Part 3 (Practical Implementation)

@@ -239,7 +239,6 @@ Common fixtures available:
 
 ## Test Output
 
-Test results are reported to:
-- `output/reports/test_results.json`
-- `output/reports/test_results.md`
-- Coverage reports in `htmlcov/`
+Test results are reported directly by pytest (or `--cov-report` for coverage).
+No generated test-report snapshots are committed to the repository.
+Coverage reports in `htmlcov/`

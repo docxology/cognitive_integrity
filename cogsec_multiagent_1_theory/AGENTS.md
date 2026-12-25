@@ -89,7 +89,7 @@ Dependencies are declared in this part’s `pyproject.toml`; the standalone repo
 
 ## Installation / setup
 
-From `cogsec_multiagent_1_theory/`, use `uv sync --frozen`. Typical packages include `numpy` and `pytest` (see this part’s `pyproject.toml`).
+From `cogsec_multiagent_1_theory/`, use `uv sync --locked`. Typical packages include `numpy` and `pytest` (see this part’s `pyproject.toml`).
 
 ## Usage Examples
 

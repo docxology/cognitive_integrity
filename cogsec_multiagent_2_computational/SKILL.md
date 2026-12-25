@@ -1,6 +1,6 @@
 ---
 name: cogsec-multiagent-2-computational
-description: Cognitive Integrity Framework — Part 2 computational validation (3300+ tests, statistics, formal proofs, attack corpus, ablation studies)
+description: Cognitive Integrity Framework — Part 2 computational validation (3,667 tests, statistics, formal proofs, 1,475-item attack corpus, ablation studies)
 triggers:
   - when: "user mentions 'Part 2' or 'computational validation' or 'empirical validation'"
     action: "route to this project"
@@ -8,7 +8,7 @@ triggers:
     action: "direct to this project"
 version: 1.0.0
 author: Daniel Ari Friedman
-license: MIT
+license: CC-BY-4.0
 ---
 
 # Cognitive Integrity Framework — Part 2 (Computational Validation)
@@ -17,10 +17,10 @@ license: MIT
 
 This skill directs LLM agents to **Part 2** of the Cognitive Security for Multiagent Operators series. Part 2 provides the computational validation engine:
 
-- **3300+ data-driven tests** (90%+ coverage, zero mocks)
+- **3,667 data-driven tests** (90%+ coverage, zero mocks)
 - **Statistics module** (hypothesis testing, confidence intervals, effect sizes, ANOVA, Bayesian analysis)
 - **Formal methods** (TLA+, NuSMV, Spin specs; category theory; theorem registry)
-- **Attack corpus** — 950+ real attack variants (injection, trust exploitation, belief manipulation, coordination)
+- **Attack corpus** — 1,475-item synthetic attack corpus (injection, trust exploitation, belief manipulation, coordination)
 - **Evaluation framework** (precision/recall, ROC, scalability, benchmarking)
 - **Ablation studies** (component removal synergy, minimal configuration)
 - **Visualization pipeline** (23 figure generators, 10 table generators)
@@ -52,7 +52,7 @@ Invoke this skill when:
 ## Commands
 
 ```bash
-# Full test suite (3,380 collected (3,377 pass / 3 skip); ~90-160s with coverage)
+# Full test suite (3,667 collected tests; ~90-160s with coverage)
 uv run pytest projects/cognitive_integrity/cogsec_multiagent_2_computational/tests/ -q
 
 # Run specific module tests
@@ -78,7 +78,7 @@ uv run python -c "from projects.cognitive_integrity.cogsec_multiagent_2_computat
 
 ## Performance Notes
 
-- Test suite is large (3,380 collected (3,377 pass / 3 skip) with --cov; ~90s-2.6min).
+- Test suite is large (3,667 collected tests with --cov; ~90s-2.6min).
 - Uses `pytest-timeout` (2s default per test) to catch hangs.
 - Parallel execution possible: `pytest -n auto` (requires pytest-xdist).
 
