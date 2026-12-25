@@ -22,7 +22,12 @@ a single seed.
    - Ablation study   → ``python scripts/run_ablation.py``
    - Statistics       → ``python scripts/run_statistical_analysis.py``
    - Sensitivity      → ``python scripts/run_sensitivity_analysis.py``
-   - All at once      → ``make data`` (see Makefile)
+
+   ``make data`` is intentionally unavailable: it used to overwrite the
+   tracked real-pipeline evidence in ``output/data/`` with synthetic
+   placeholders. Use ``make synthetic-data`` for schema-valid placeholders in
+   ``output/data_synthetic/``, or ``scripts/generate_all_data.py --output`` to
+   choose an explicit disposable directory.
 
 Anti-clobber guard
 ------------------

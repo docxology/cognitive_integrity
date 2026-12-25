@@ -62,24 +62,11 @@ all:
 	$(MAKE) figures
 	$(MAKE) tables
 
-# Fail loudly if the real evidence is absent or has been replaced by synthetic
-# placeholder data.  This is the guard that makes `all` safe to run.
+# Fail loudly if any required evidence artifact is missing, replaced by
+# synthetic placeholders, has an unexpected origin, or (for list-shaped
+# artifacts) a missing/mismatched provenance sidecar hash.
 check-real-data:
-	@missing=""; \
-	for f in $(REAL_DATA_FILES); do \
-	  if [ ! -f "$$f" ]; then missing="$$missing$$(printf '\n  %s' "$$f")"; fi; \
-	done; \
-	if [ -n "$$missing" ]; then \
-	  { echo "ERROR: real-pipeline evidence is missing:$$missing"; \
-	    echo ""; \
-	    echo "These files are git-tracked publication evidence.  Restore them from"; \
-	    echo "git, or regenerate them with the real experiment scripts listed in"; \
-	    echo "REPRODUCE.md under 'Synthetic vs. Real Data'."; \
-	    echo "Do NOT use 'make synthetic-data' -- it produces placeholder numbers."; \
-	  } >&2; \
-	  exit 1; \
-	fi
-	@$(PYTHON) -c 'import json, sys; docs = [(p, json.load(open(p))) for p in sys.argv[1:]]; declared = {p: d["data_origin"] for p, d in docs if isinstance(d, dict) and "data_origin" in d}; bad = sorted(p for p, o in declared.items() if o != "real_pipeline"); sys.exit("ERROR: these files are not real-pipeline evidence: " + ", ".join(bad)) if bad else None; sys.exit("ERROR: none of the required files declare data_origin, so the provenance check would be vacuous; expected at least 2 of: " + ", ".join(sys.argv[1:])) if len(declared) < 2 else None; print("check-real-data: " + str(len(docs)) + " files present, " + str(len(declared)) + " declare data_origin=real_pipeline")' $(REAL_DATA_FILES)
+	@$(PYTHON) $(SCRIPTS)/check_real_data.py $(REAL_DATA_FILES)
 
 # Removed on purpose: `make data` used to overwrite the tracked real-pipeline
 # evidence with synthetic placeholders, and `all` depended on it.

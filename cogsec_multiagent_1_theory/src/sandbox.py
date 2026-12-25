@@ -75,11 +75,13 @@ class BeliefState:
         return self._provisional
 
     def add_verified(self, belief: Belief) -> None:
-        """Add a belief to the verified partition."""
+        """Add a belief to the verified partition, removing any provisional copy."""
+        self._provisional.pop(belief.belief_id, None)
         self._verified[belief.belief_id] = belief
 
     def add_provisional(self, belief: Belief) -> None:
-        """Add a belief to the provisional partition."""
+        """Add a belief to the provisional partition, removing any verified copy."""
+        self._verified.pop(belief.belief_id, None)
         self._provisional[belief.belief_id] = belief
 
     def get_belief(self, belief_id: str) -> Optional[Belief]:
@@ -228,7 +230,10 @@ class SandboxManager:
         Raises:
             ValueError: if the provisional store is already at capacity
         """
-        if len(self.state.provisional) >= self.config.max_provisional_beliefs:
+        if (
+            belief.belief_id not in self.state.provisional
+            and len(self.state.provisional) >= self.config.max_provisional_beliefs
+        ):
             raise ValueError(
                 f"Provisional store at capacity "
                 f"({self.config.max_provisional_beliefs}); promote or expire "
@@ -253,8 +258,9 @@ class SandboxManager:
 
         for belief_id, expiry in list(self._ttl_registry.items()):
             if now >= expiry:
-                if self.state.get_partition(belief_id) == BeliefPartition.PROVISIONAL:
-                    self.state.remove(belief_id)
+                # Remove provisional directly; a verified counterpart (if any) survives expiry.
+                if belief_id in self.state.provisional:
+                    self.state.provisional.pop(belief_id)
                     expired.append(belief_id)
                 del self._ttl_registry[belief_id]
 
