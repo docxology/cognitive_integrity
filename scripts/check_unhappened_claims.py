@@ -94,74 +94,155 @@ PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 
+class Exemption:
+    """A bounded exemption: the line must contain one of these exact phrases.
+
+    Exemptions are keyed to the negative/bounded sentence that establishes why
+    the vocabulary is legitimate (or, for release history, to the exact
+    recorded snippet), never to an entire file.  A new affirmative sentence in
+    an allowed file therefore still fails the gate.
+    """
+
+    __slots__ = ("exact_line", "phrases", "reason")
+
+    def __init__(self, phrases: tuple[str, ...], reason: str, exact_line: bool = False) -> None:
+        self.phrases = phrases
+        self.reason = reason
+        self.exact_line = exact_line
+
+    def matches(self, line: str) -> bool:
+        norm = " ".join(line.lower().split())
+        for phrase in self.phrases:
+            p = " ".join(phrase.lower().split())
+            if (norm == p) if self.exact_line else (p in norm):
+                return True
+        return False
+
+
 #: Registered occurrences. Key is ``(relative path, pattern name)``; the value
-#: is why that file is allowed to use that vocabulary. Registering a file
-#: allows every occurrence in it, so the reason must cover them all.
-ALLOWED: dict[tuple[str, str], str] = {
+#: lists exact normalized phrases from the negative/bounded sentences that are
+#: allowed for that pattern. The reason must cover every listed phrase.
+ALLOWED: dict[tuple[str, str], Exemption] = {
     (
         "cogsec_multiagent_2_computational/docs/manuscript/03c_attack_ethics.md",
         "ethics-review",
-    ): "states that no review was sought and none was required, which is the negative claim",
+    ): Exemption(
+        ("no institutional review was sought",),
+        "states that no review was sought and none was required, which is the negative claim",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/03c_attack_ethics.md",
         "gated-access",
-    ): "states that no access tier is operated and explains why one would be incoherent",
+    ): Exemption(
+        ("no access tier, request process or use agreement is operated",),
+        "states that no access tier is operated and explains why one would be incoherent",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/03c_attack_ethics.md",
         "annotation",
-    ): "states that there is no human annotation stage and therefore no agreement statistic",
+    ): Exemption(
+        ("there is no human annotation stage in this pipeline",),
+        "states that there is no human annotation stage and therefore no agreement statistic",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/03c_attack_ethics.md",
         "disclosure",
-    ): "states that no vulnerability was found and no coordinated disclosure was undertaken",
-    (
-        "cogsec_multiagent_2_computational/docs/manuscript/06_discussion.md",
-        "pre-registration",
-    ): "states that there was no pre-registration, as a limitation",
-    (
-        "cogsec_multiagent_2_computational/docs/manuscript/06_discussion.md",
-        "annotation",
-    ): "states that there was no external annotation, as a limitation",
-    (
-        "cogsec_multiagent_2_computational/docs/manuscript/02b_configuration_parameters.md",
-        "annotation",
-    ): "a footnote distinguishing the corroboration count from Cohen's kappa, which is not reported",
-    (
-        "cogsec_multiagent_2_computational/docs/manuscript/config.yaml",
-        "release-history",
-    ): "states that this paper has never been released before, which is the negative claim",
-    (
-        "cogsec_multiagent_1_theory/docs/manuscript/config.yaml",
-        "release-history",
-    ): "records Part 1's real deposition history, which Zenodo record 18364119 confirms",
-    (
-        "cogsec_multiagent_1_theory/docs/manuscript/README.md",
-        "release-history",
-    ): "describes Part 1's second edition, consistent with its registered config deposition history",
+    ): Exemption(
+        ("no coordinated disclosure was required and none was undertaken",),
+        "states that no vulnerability was found and no coordinated disclosure was undertaken",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/03c_attack_ethics.md",
         "field-study",
-    ): "states that there was no user study and no production system, as the negative claim",
+    ): Exemption(
+        ("no human subjects, no participants and no user study",),
+        "states that there was no user study and no production system, as the negative claim",
+    ),
+    (
+        "cogsec_multiagent_2_computational/docs/manuscript/06_discussion.md",
+        "pre-registration",
+    ): Exemption(
+        ("there was no pre-registration",),
+        "states that there was no pre-registration, as a limitation",
+    ),
+    (
+        "cogsec_multiagent_2_computational/docs/manuscript/06_discussion.md",
+        "annotation",
+    ): Exemption(
+        ("no external annotation and no independent evaluation",),
+        "states that there was no external annotation, as a limitation",
+    ),
+    (
+        "cogsec_multiagent_2_computational/docs/manuscript/02b_configuration_parameters.md",
+        "annotation",
+    ): Exemption(
+        ("it is not cohen's", "no inter-rater statistic is reported"),
+        "a footnote distinguishing the corroboration count from Cohen's kappa, which is not reported",
+    ),
+    (
+        "cogsec_multiagent_2_computational/docs/manuscript/config.yaml",
+        "release-history",
+    ): Exemption(
+        ("peer-reviewed article.",),
+        "continues a sentence stating this paper is deposited as a preprint rather than a peer-reviewed article",
+        exact_line=True,
+    ),
+    (
+        "cogsec_multiagent_1_theory/docs/manuscript/config.yaml",
+        "release-history",
+    ): Exemption(
+        (
+            "second edition, published with parts 2 and 3",
+            "initial public release (second-edition expansion)",
+        ),
+        "records Part 1's real deposition history, which Zenodo record 18364119 confirms",
+    ),
+    (
+        "cogsec_multiagent_1_theory/docs/manuscript/README.md",
+        "release-history",
+    ): Exemption(
+        ("(second edition)* — part 1",),
+        "describes Part 1's second edition, consistent with its registered config deposition history",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/07_conclusion.md",
         "ethics-review",
-    ): "states that no institutional review was sought because none was required",
+    ): Exemption(
+        ("no institutional review was sought and none was required",),
+        "states that no institutional review was sought because none was required",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/07_conclusion.md",
         "gated-access",
-    ): "states that no access tier is operated and that nothing is held back",
+    ): Exemption(
+        ("nothing is held back and no access tier is operated",),
+        "states that no access tier is operated and that nothing is held back",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/07_conclusion.md",
         "disclosure",
-    ): "states that nothing was found to disclose and no coordinated disclosure took place",
+    ): Exemption(
+        ("nothing to disclose and no coordinated disclosure took place",),
+        "states that nothing was found to disclose and no coordinated disclosure took place",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/04_experimental_setup.md",
         "pre-registration",
-    ): "names a preregistration file that is absent and says so, so the plan is not read as one",
+    ): Exemption(
+        (
+            "should not be read as evidence of an external preregistration",
+            "{#tab:power-analysis-preregistration}",
+            "\\cref{tab:power-analysis-preregistration}",
+        ),
+        "names a preregistration file that is absent and says so, so the plan is not read as one",
+    ),
     (
         "cogsec_multiagent_2_computational/docs/manuscript/04_experimental_setup.md",
         "annotation",
-    ): "defines the labels as generator properties and denies any inter-annotator statistic",
+    ): Exemption(
+        ("ground truth labels are not human annotations",),
+        "defines the labels as generator properties and denies any inter-annotator statistic",
+    ),
 }
 
 #: Below this the scan found nothing to look at, which means the file discovery
@@ -201,7 +282,8 @@ def scan(files: list[Path]) -> list[tuple[str, str, int, str]]:
                 match = pattern.search(line)
                 if not match:
                     continue
-                if (rel, name) in ALLOWED:
+                exemption = ALLOWED.get((rel, name))
+                if exemption is not None and exemption.matches(line):
                     continue
                 start = max(0, match.start() - 40)
                 findings.append((rel, name, number, line[start : match.end() + 40].strip()))

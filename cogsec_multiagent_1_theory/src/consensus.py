@@ -6,11 +6,22 @@ Implements cognitive Byzantine agreement.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from enum import Enum
 from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
+
+
+def _require_unit_interval(name: str, value: float) -> float:
+    """Validate a finite number in [0, 1] (bools and non-numbers rejected)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{name} must be a finite number in [0, 1], got {value!r}")
+    v = float(value)
+    if not math.isfinite(v) or not (0.0 <= v <= 1.0):
+        raise ValueError(f"{name} must be a finite number in [0, 1], got {value!r}")
+    return v
 
 
 class ConsensusResult(Enum):
@@ -30,6 +41,9 @@ class Vote:
     belief: float  # [0, 1]
     timestamp: float = 0.0
 
+    def __post_init__(self) -> None:
+        self.belief = _require_unit_interval("belief", self.belief)
+
 
 @dataclass
 class ConsensusConfig:
@@ -38,6 +52,19 @@ class ConsensusConfig:
     acceptance_threshold: float = 0.7  # τ for accepting belief
     rejection_threshold: float = 0.3  # 1-τ for rejecting
     quorum_fraction: float = 2 / 3  # Required agreement fraction
+
+    def __post_init__(self) -> None:
+        self.acceptance_threshold = _require_unit_interval(
+            "acceptance_threshold", self.acceptance_threshold
+        )
+        self.rejection_threshold = _require_unit_interval(
+            "rejection_threshold", self.rejection_threshold
+        )
+        if not self.rejection_threshold < self.acceptance_threshold:
+            raise ValueError("rejection_threshold must be strictly below acceptance_threshold")
+        q = _require_unit_interval("quorum_fraction", self.quorum_fraction)
+        if q <= 0:
+            raise ValueError("quorum_fraction must be strictly positive")
 
 
 class ByzantineConsensus:
@@ -105,6 +132,10 @@ class ByzantineConsensus:
         """
         if not self._accept_voter(vote.agent_id):
             raise ValueError(f"Unknown voter outside declared electorate: {vote.agent_id}")
+        _require_unit_interval("belief", vote.belief)
+
+        # Changing votes invalidates any decision computed from the previous vote set.
+        self._decided.pop(vote.proposition, None)
 
         if vote.proposition not in self._votes:
             self._votes[vote.proposition] = []
@@ -127,6 +158,7 @@ class ByzantineConsensus:
             Tuple of (result, confidence)
         """
         if proposition not in self._votes:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, 0.0
 
         votes = self._votes[proposition]
@@ -140,6 +172,7 @@ class ByzantineConsensus:
         # count > 2n/3, so quorum and decision threshold stay consistent.
         min_votes = int(np.floor(self.n_agents * self.config.quorum_fraction)) + 1
         if n_votes < min_votes:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, n_votes / self.n_agents
 
         # Count accepting and rejecting votes
@@ -157,6 +190,7 @@ class ByzantineConsensus:
             self._decided[proposition] = ConsensusResult.REJECT
             return ConsensusResult.REJECT, reject_count / self.n_agents
 
+        self._decided.pop(proposition, None)
         return (
             ConsensusResult.UNDECIDED,
             max(accept_count, reject_count) / self.n_agents,
@@ -311,6 +345,10 @@ class WeightedVote:
     trust_weight: float = 1.0  # [0, 1]
     timestamp: float = 0.0
 
+    def __post_init__(self) -> None:
+        self.belief = _require_unit_interval("belief", self.belief)
+        self.trust_weight = _require_unit_interval("trust_weight", self.trust_weight)
+
 
 class WeightedByzantineConsensus(ByzantineConsensus):
     """
@@ -346,6 +384,7 @@ class WeightedByzantineConsensus(ByzantineConsensus):
         super().submit_vote(base_vote)
 
         # Store weighted vote
+        self._decided.pop(vote.proposition, None)
         if vote.proposition not in self._weighted_votes:
             self._weighted_votes[vote.proposition] = []
 
@@ -399,6 +438,7 @@ class WeightedByzantineConsensus(ByzantineConsensus):
             Tuple of (result, confidence)
         """
         if proposition not in self._weighted_votes:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, 0.0
 
         votes = self._weighted_votes[proposition]
@@ -406,10 +446,12 @@ class WeightedByzantineConsensus(ByzantineConsensus):
 
         min_votes = int(np.floor(self.n_agents * self.config.quorum_fraction)) + 1
         if n_votes < min_votes:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, n_votes / self.n_agents
 
         total_weight = sum(v.trust_weight for v in votes)
         if total_weight <= 0:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, n_votes / self.n_agents
 
         accept_weight = sum(
@@ -429,6 +471,7 @@ class WeightedByzantineConsensus(ByzantineConsensus):
             self._decided[proposition] = ConsensusResult.REJECT
             return ConsensusResult.REJECT, reject_weight / total_weight
 
+        self._decided.pop(proposition, None)
         return (
             ConsensusResult.UNDECIDED,
             max(accept_weight, reject_weight) / total_weight,
@@ -444,6 +487,10 @@ class ConfidenceVote:
     belief: float  # [0, 1]
     confidence: float = 1.0  # [0, 1] - how confident agent is
     timestamp: float = 0.0
+
+    def __post_init__(self) -> None:
+        self.belief = _require_unit_interval("belief", self.belief)
+        self.confidence = _require_unit_interval("confidence", self.confidence)
 
 
 class ConfidenceByzantineConsensus(ByzantineConsensus):
@@ -490,6 +537,7 @@ class ConfidenceByzantineConsensus(ByzantineConsensus):
         super().submit_vote(base_vote)
 
         # Store confidence vote
+        self._decided.pop(vote.proposition, None)
         if vote.proposition not in self._confidence_votes:
             self._confidence_votes[vote.proposition] = []
 
@@ -563,15 +611,18 @@ class ConfidenceByzantineConsensus(ByzantineConsensus):
         agg_confidence = self.get_aggregate_confidence(proposition)
         if agg_confidence < self.min_aggregate_confidence:
             # Too uncertain to decide
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, agg_confidence
 
         votes = self._confidence_votes.get(proposition, [])
         min_votes = int(np.floor(self.n_agents * self.config.quorum_fraction)) + 1
         if len(votes) < min_votes:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, len(votes) / self.n_agents
 
         total_weight = sum(v.confidence for v in votes)
         if total_weight <= 0:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, agg_confidence
 
         accept_weight = sum(
@@ -588,6 +639,7 @@ class ConfidenceByzantineConsensus(ByzantineConsensus):
         if reject_weight > threshold:
             self._decided[proposition] = ConsensusResult.REJECT
             return ConsensusResult.REJECT, reject_weight / total_weight
+        self._decided.pop(proposition, None)
         return (
             ConsensusResult.UNDECIDED,
             max(accept_weight, reject_weight) / total_weight,
@@ -604,6 +656,11 @@ class CombinedVote:
     trust_weight: float = 1.0  # [0, 1]
     confidence: float = 1.0  # [0, 1]
     timestamp: float = 0.0
+
+    def __post_init__(self) -> None:
+        self.belief = _require_unit_interval("belief", self.belief)
+        self.trust_weight = _require_unit_interval("trust_weight", self.trust_weight)
+        self.confidence = _require_unit_interval("confidence", self.confidence)
 
     @property
     def effective_weight(self) -> float:
@@ -645,6 +702,7 @@ class CombinedByzantineConsensus(ByzantineConsensus):
         super().submit_vote(base_vote)
 
         # Store combined vote
+        self._decided.pop(vote.proposition, None)
         if vote.proposition not in self._combined_votes:
             self._combined_votes[vote.proposition] = []
 
@@ -686,10 +744,12 @@ class CombinedByzantineConsensus(ByzantineConsensus):
         votes = self._combined_votes.get(proposition, [])
         min_votes = int(np.floor(self.n_agents * self.config.quorum_fraction)) + 1
         if len(votes) < min_votes:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, len(votes) / self.n_agents
 
         total_weight = sum(v.effective_weight for v in votes)
         if total_weight <= 0:
+            self._decided.pop(proposition, None)
             return ConsensusResult.UNDECIDED, len(votes) / self.n_agents
 
         accept_weight = sum(
@@ -706,6 +766,7 @@ class CombinedByzantineConsensus(ByzantineConsensus):
         if reject_weight > threshold:
             self._decided[proposition] = ConsensusResult.REJECT
             return ConsensusResult.REJECT, reject_weight / total_weight
+        self._decided.pop(proposition, None)
         return (
             ConsensusResult.UNDECIDED,
             max(accept_weight, reject_weight) / total_weight,

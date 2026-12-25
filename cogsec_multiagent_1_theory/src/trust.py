@@ -175,6 +175,8 @@ class TrustMatrix:
             outcome: Accuracy of target's claim [0,1]
             learning_rate: Update weight
         """
+        _require_unit_interval("outcome", outcome)
+        _require_unit_interval("learning_rate", learning_rate)
         current = self._reputation[source, target]
         self._reputation[source, target] = (1 - learning_rate) * current + learning_rate * outcome
 

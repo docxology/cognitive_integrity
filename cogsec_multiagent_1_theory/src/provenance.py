@@ -102,13 +102,20 @@ class ProvenanceChain:
         Returns:
             The created ProvenanceRecord
         """
+        if belief_id in self._records:
+            raise ValueError(f"belief_id already exists: {belief_id!r}")
+        parents = list(parent_ids or [])
+        if belief_id in parents:
+            raise ValueError(f"cycle detected: belief {belief_id!r} cannot be its own parent")
+        if any(not isinstance(pid, str) or not pid for pid in parents):
+            raise ValueError("parent_ids must be non-empty strings")
         record = ProvenanceRecord(
             belief_id=belief_id,
             content=content,
             source=source,
             agent_id=agent_id,
             timestamp=timestamp or datetime.now(),
-            parent_ids=parent_ids or [],
+            parent_ids=parents,
             metadata=metadata or {},
         )
         self._records[belief_id] = record

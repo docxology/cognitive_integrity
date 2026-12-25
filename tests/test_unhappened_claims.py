@@ -72,10 +72,11 @@ def test_discovery_finds_the_manuscripts():
 
 
 def test_every_registration_names_a_real_file_and_pattern():
-    for (rel, name), reason in gate.ALLOWED.items():
+    for (rel, name), exemption in gate.ALLOWED.items():
         assert (REPO / rel).is_file(), f"{rel} is registered but does not exist"
         assert name in gate.PATTERNS, f"{name} is registered but is not a pattern"
-        assert len(reason.split()) >= 5, f"{rel}/{name} has no real reason: {reason!r}"
+        assert exemption.phrases, f"{rel}/{name} has no bounded phrases"
+        assert len(exemption.reason.split()) >= 5, f"{rel}/{name} has no real reason: {exemption.reason!r}"
 
 
 def test_a_registration_only_covers_its_own_pattern(tmp_path):
@@ -97,3 +98,28 @@ def test_a_registration_only_covers_its_own_pattern(tmp_path):
     )
     findings = isolated.scan([path])
     assert any(name == "acknowledgement-of-people" for _, name, _, _ in findings)
+
+
+def test_new_affirmative_claim_in_an_already_allowed_file_fails(tmp_path):
+    """A bounded exemption must not silence new claims inserted into an allowed file."""
+    rel = "cogsec_multiagent_2_computational/docs/manuscript/03c_attack_ethics.md"
+    assert (rel, "ethics-review") in gate.ALLOWED
+    assert (rel, "disclosure") in gate.ALLOWED
+    spec = importlib.util.spec_from_file_location("isolated_unhappened_claims2", _SPEC.origin)
+    assert spec is not None and spec.loader is not None
+    isolated = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(isolated)
+    isolated.REPO = tmp_path
+    path = tmp_path / rel
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        (REPO / rel).read_text(encoding="utf-8")
+        + "\nThis research was reviewed and approved by the institutional review board (IRB), "
+        + "and all participants gave informed consent.\n"
+        + "We coordinated disclosure with the framework maintainers and reported to them beforehand.\n",
+        encoding="utf-8",
+    )
+    findings = isolated.scan([path])
+    names = {name for _, name, _, _ in findings}
+    assert "ethics-review" in names
+    assert "disclosure" in names
