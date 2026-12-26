@@ -162,6 +162,12 @@ where a major version marks a change to a published number.
   matrix and the reviewed render snapshot were regenerated from current code and
   artifacts, and the collected series inventory is now 5,175 tests.
 
+## [2.1.0] - 2026-12-26
+
+### Changed
+
+- Aligned the root CITATION, package metadata, and changelog series version with the three 2.1.0 part packages, and added a repository-level version consistency check.
+
 ## [2.0.0] — 2026-08-26
 
 Part 1 second edition; Parts 2 and 3 first publication.

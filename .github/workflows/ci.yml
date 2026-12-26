@@ -339,6 +339,10 @@ jobs:
         # here had an opinion about a sentence that reports an event.
         run: uv run --project cogsec_multiagent_2_computational --frozen --python "${PRIMARY_PYTHON}" python scripts/check_unhappened_claims.py
 
+      - name: Version metadata consistency (gating)
+        run: >-
+          uv run --project cogsec_multiagent_2_computational --frozen --python "${PRIMARY_PYTHON}"
+          python scripts/check_version_consistency.py
       - name: Publication identity (gating)
         # Two of the three cover-page DOIs resolved to nothing for as long as
         # the papers existed. --network is deliberately omitted here so a
