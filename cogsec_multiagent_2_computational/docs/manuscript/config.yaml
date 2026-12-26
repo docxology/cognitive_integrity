@@ -2,7 +2,7 @@ paper:
   title: 'Cognitive Integrity Framework: Computational Validation and Empirical Analysis'
   subtitle: 'Part 2 of 3: Implementation, Empirical Analysis, and Adversarial Evaluation'
   short_title: CIF Validation
-  version: '2.0'
+  version: '2.1'
   type: research
   series: Cognitive Security for Multiagent Operators
   part: 2
