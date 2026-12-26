@@ -62,3 +62,7 @@ The printed Template revision should match the pin above. Inspect
 `output/pdf/cognitive_integrity_combined.pdf` and `output/web/index.html`
 in the project checkout. Stage 04 writes the validation and provenance
 reports under `output/reports/`.
+
+## Standard record
+
+`config.yaml` `files` lists the existing placeholder-free manuscript sections (`00_abstract.md`, `01_method.md`, `02_results.md`, `03_scope.md`, `99_references.md`) with `paper.version: 2.0.0`; the repository version aligns with `pyproject.toml`, `CITATION.cff`, and the `[2.0.0]` CHANGELOG heading.

@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "cognitive_integrity",
+  "description": "Publication: Cognitive Security for Multiagent Operators \u2014 Daniel Ari Friedman. Archived on Zenodo: 10.5281/zenodo.22134544 \u00b7 Cite this work",
+  "version": "2.0.0",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/docxology/cognitive_integrity",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26"
+}
