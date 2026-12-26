@@ -1,0 +1,23 @@
+version = 1
+
+[[annotations]]
+path = [
+  "cogsec_multiagent_1_theory/**",
+  "cogsec_multiagent_2_computational/**",
+  "cogsec_multiagent_3_practical/**",
+  "tests/**",
+  "scripts/**",
+  "docs/**",
+  ".github/**",
+  "*.md",
+  "*.cff",
+  "*.toml",
+  "*.yaml",
+  "*.yml",
+  "*.json",
+  "run.sh",
+  "LICENSE",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Daniel Ari Friedman"
+SPDX-License-Identifier = "CC-BY-4.0"

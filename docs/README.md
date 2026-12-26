@@ -80,3 +80,7 @@ documented at
 
 Keep this index in sync with each part's `docs/` contents; re-derive measured
 counts from the live tree rather than hard-coding them.
+
+## API reference
+
+- [API reference](api/README.md) — generated index of the three part packages' public Python API in [api/index.md](api/index.md).
