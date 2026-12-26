@@ -1,4 +1,5 @@
 paper:
+  version: "2.0.0"
   title: "Local Assurance Checks for Bounded Trust Arithmetic"
   subtitle: "A finite fixture for the Cognitive Integrity Program's theory module"
 authors:
@@ -15,3 +16,11 @@ render:
     slides: false
     docx: false
     epub: false
+
+# Standard reading-order manuscript record (docxology public-repository standard).
+files:
+  - 00_abstract.md
+  - 01_method.md
+  - 02_results.md
+  - 03_scope.md
+  - 99_references.md
