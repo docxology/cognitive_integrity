@@ -4,4 +4,4 @@ version = 1
 path = ["src/**", "tests/**", "scripts/**", "docs/**", "spec/**", "examples/**", "data/**", "config/**", "configs/**", "*.md", "*.cff", "*.toml", "*.yaml", "*.yml", "*.json", "run.sh"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Active Inference Institute"
-SPDX-License-Identifier = "Apache-2.0"
+SPDX-License-Identifier = "CC-BY-4.0"
