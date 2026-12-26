@@ -1,5 +1,11 @@
 # Changelog
 
+
+## [2.1.0] - 2026-12-25
+
+### Changed
+
+- Align version metadata and repository standard files.
 All three papers in *Cognitive Security for Multiagent Operators* are versioned
 together, because they share one measurement layer: Part 2 produces the
 artifacts, and Parts 1 and 3 cite them. A change to a measurement can move a

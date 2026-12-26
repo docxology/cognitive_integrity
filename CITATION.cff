@@ -14,7 +14,7 @@ keywords:
   - trust calculus
   - cognitive integrity framework
 abstract: "A three-part research series (Cognitive Security for Multiagent Operators) establishing the theoretical foundations, computational validation, and practical guidance for the Cognitive Integrity Framework (CIF): trust calculus, defense composition algebra, and defense-in-depth security for multiagent AI systems."
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-08-26"
 preferred-citation:
   type: article
