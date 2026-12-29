@@ -93,7 +93,7 @@
     "src/visualization/style.py": "69f51f875312ee45bc016477c175078aad6073da15ca7a7c2975d18484684397",
     "src/visualization/tables/__init__.py": "ee0668f5047b12595c4cea22ab33929b71aa4fbc603d02fb063287a6e8435c76",
     "src/visualization/tables/binomial_ci.py": "7bb8909d73ece9f094109d64790884e569f75ae3d16e29bdbde604fc5afebb80",
-    "uv.lock": "ce0941cf98b12aa027a107fa4cfb516ece51ebe4806ba8afa73e6f1b7dc091bf"
+    "uv.lock": "71509c9818feb0481ea6ba6c511bf72206920ca861c5d047a7362bf1f8e52e98"
   },
   "artifacts": {
     "output/figures/attack_surface.png": "80495c9ef93bebe82c0886e983e6aeca621ad079e73800524538d9163e2eeab4",
